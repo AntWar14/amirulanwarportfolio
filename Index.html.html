@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amirul Anwar – Data & Software Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f4;--surface:#fff;--ink:#12263a;--muted:#51647a;--line:#d3dce3;--accent:#9a6b17;--accent-bg:#f4ead3;--navy:#12263a;--on-navy:#eef2f4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a27;--surface:#152536;--ink:#e8eef3;--muted:#9fb1c2;--line:#27394c;--accent:#e0b25c;--accent-bg:#2b2616;--navy:#1b3148;--on-navy:#e8eef3}}
+:root[data-theme="dark"]{--bg:#0e1a27;--surface:#152536;--ink:#e8eef3;--muted:#9fb1c2;--line:#27394c;--accent:#e0b25c;--accent-bg:#2b2616;--navy:#1b3148;--on-navy:#e8eef3}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:56px}
+aside{position:sticky;top:0;align-self:start;padding:48px 0;height:100vh;display:flex;flex-direction:column;gap:28px}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font:600 28px Fraunces,Georgia,serif;border:3px solid var(--accent)}
+aside .name{font:600 20px/1.25 Fraunces,Georgia,serif}
+aside .role{color:var(--muted);font-size:14px;margin-top:4px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{text-decoration:none;color:var(--muted);padding:6px 0 6px 14px;border-left:2px solid var(--line);font-size:15px}
+nav a:hover,nav a.on{color:var(--ink);border-left-color:var(--accent)}
+.side-foot{margin-top:auto;font-size:14px;color:var(--muted)}
+.side-foot a{display:block;padding:2px 0}
+main{padding:48px 0 96px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+section:first-child{border-top:0;padding-top:0}
+h2{font-size:28px;margin-bottom:24px}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.01em;max-width:18ch}
+.hero p{font-size:18px;color:var(--muted);max-width:60ch;margin:22px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--navy)}
+.btn.p{background:var(--navy);color:var(--on-navy)}
+.btn.s{color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.facts div{padding:16px 18px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:600 18px Fraunces,Georgia,serif}
+.facts span{font-size:14px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 32px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-30px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl li.now::before{background:var(--accent)}
+.when{font-size:14px;color:var(--muted)}
+.tl h3{font-size:19px;margin:2px 0 2px}
+.org{font-weight:500;color:var(--accent)}
+ul.pts{margin:12px 0 0;padding-left:20px}
+ul.pts li{margin:6px 0;max-width:68ch}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+.proj.lead{border-left:5px solid var(--accent)}
+.proj h3{font-size:21px}
+.proj .when{margin:4px 0 12px}
+.proj p{margin:8px 0;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.tags li{background:var(--accent-bg);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13.5px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skills div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skills h3{font-size:17px;margin-bottom:10px}
+.skills .tags{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:18px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.card .big{color:var(--ink);font:600 26px Fraunces,Georgia,serif;margin-top:10px}
+.contact{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:36px;border-top:0}
+.contact h2{margin-bottom:12px}
+.contact p{margin:0 0 20px;max-width:52ch;opacity:.9}
+.contact .btn{border-color:var(--on-navy);color:var(--on-navy)}
+.contact .btn.p{background:var(--on-navy);color:var(--navy)}
+footer{font-size:13px;color:var(--muted);margin-top:28px}
+@media (max-width:860px){
+.wrap{grid-template-columns:1fr;gap:0}
+aside{position:static;height:auto;padding:32px 0 8px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}
+.avatar{width:60px;height:60px;font-size:20px}
+nav{flex-direction:row;flex-wrap:wrap;gap:6px 16px;width:100%}
+nav a{border-left:0;border-bottom:2px solid var(--line);padding:4px 0}
+.side-foot{display:none}
+main{padding-top:24px}
+.facts div{border-left:0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.contact{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="avatar" aria-hidden="true">AA</div>
+  <div>
+    <div class="name">Amirul Anwar</div>
+    <div class="role">IT graduate, Applied Data Science</div>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#home">Home</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#recognition">Presentations</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="side-foot">
+    <a href="mailto:aremirulanwar@gmail.com">aremirulanwar@gmail.com</a>
+    <a href="https://www.linkedin.com/in/amirul-anwar-392a06366" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</aside>
+
+<main>
+<section id="home" class="hero">
+  <h1>I turn complex data into decisions people can act on.</h1>
+  <p>I’m Amirul Anwar, an Information Technology graduate majoring in Applied Data Science. I build dashboards, analyse data and develop software, and I currently support digital innovation programs at the Selangor State Secretariat Office.</p>
+  <div class="btns">
+    <a class="btn p" href="#projects">View my projects</a>
+    <a class="btn s" href="#contact">Get in touch</a>
+  </div>
+  <div class="facts">
+    <div><b>Nov 2026</b><span>Graduating from UUM</span></div>
+    <div><b>Power BI, SQL, Python</b><span>Core analytics tools</span></div>
+    <div><b>.NET and C#</b><span>Developer internship</span></div>
+    <div><b>Navy Reserve</b><span>Acting Sub Lieutenant</span></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li class="now">
+      <div class="when">June 2026 – Present</div>
+      <h3>MySTEP Penolong Pegawai Tadbir N5</h3>
+      <div class="org">Selangor State Secretariat Office</div>
+      <ul class="pts">
+        <li>Provide administrative and technical support for innovation programs and digital initiatives.</li>
+        <li>Coordinate documentation, correspondence, program arrangements and reporting for digital transformation work.</li>
+        <li>Maintain the HabmetaSEL platform: system monitoring, content updates, troubleshooting and basic technical maintenance.</li>
+        <li>Keep system content, data and configurations accurate, available and reliable.</li>
+        <li>Support planning, implementation, monitoring and evaluation of innovation programs.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="when">October 2025 – April 2026</div>
+      <h3>Developer Intern</h3>
+      <div class="org">Horizon3 Sdn Bhd</div>
+      <ul class="pts">
+        <li>Developed enterprise applications with the .NET framework and C#.</li>
+        <li>Designed and optimised SQLite queries to support backend functionality.</li>
+        <li>Used GitHub version control workflows for collaborative development.</li>
+        <li>Debugged and resolved issues to improve application stability and performance.</li>
+        <li>Supported feature enhancements across the full software development lifecycle.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <article class="proj lead">
+    <h3>Statewide Disaster Preparedness Dashboard (SDPD) for Kedah</h3>
+    <div class="when">Final year project, October 2024 – August 2025</div>
+    <p>An interactive dashboard that monitors and analyses flood and wildfire risks across every district in Kedah. It brings together historical disaster data, weather forecasts, population impact, emergency resources and predictive modelling.</p>
+    <p>It helps local authorities and the public plan for emergencies through clear visuals, regional severity maps, critical zone alerts and resource readiness tracking.</p>
+    <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>GIS mapping</li><li>Predictive analytics</li><li>Google Forms</li></ul>
+  </article>
+  <article class="proj">
+    <h3>Sleep Pattern and Quality Analysis Among University Students</h3>
+    <div class="when">Machine learning project, January 2025</div>
+    <p>A survey-based study of the factors that affect student sleep quality. I compared Random Forest, Naive Bayes, K-Nearest Neighbors and Neural Network models to predict sleep quality and identify the strongest behavioural predictors, then turned the findings into recommendations for sleep hygiene and academic well-being.</p>
+    <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>imbalanced-learn</li><li>Cross-validation</li></ul>
+  </article>
+  <article class="proj">
+    <h3>GPS Check-In Coordination System</h3>
+    <div class="when">Operating system project, May 2024</div>
+    <p>A real-time check-in system. A mobile app records each user’s location, check-in time and details into Firebase Realtime Database, and a web interface on an Ubuntu Linux server manages the data.</p>
+    <ul class="tags"><li>Firebase</li><li>Kotlin</li><li>iOS</li><li>Ubuntu Linux</li><li>Networking</li></ul>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Programming</h3><ul class="tags"><li>Python</li><li>C#</li><li>Java</li><li>R</li></ul></div>
+    <div><h3>Data and analytics</h3><ul class="tags"><li>Power BI</li><li>Excel</li><li>SQL</li></ul></div>
+    <div><h3>Tools and technologies</h3><ul class="tags"><li>GitHub</li><li>VSCode</li><li>HeidiSQL</li><li>Laravel</li><li>N8N</li></ul></div>
+    <div><h3>Operating systems</h3><ul class="tags"><li>Windows</li><li>Ubuntu Linux</li></ul></div>
+    <div><h3>Design and media</h3><ul class="tags"><li>Figma</li><li>Canva</li><li>Packet Tracer</li><li>CapCut</li></ul></div>
+    <div><h3>Languages</h3><ul class="tags"><li>Malay (native)</li><li>English (fluent)</li></ul></div>
+  </div>
+</section>
+
+<section id="recognition">
+  <h2>Presentations and certificates</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Japan Nexus 3.0 International Research Exchange</h3>
+      <p>May 2025. Selected to represent Universiti Utara Malaysia alongside Shibaura Institute of Technology (Tokyo) and Hiroshima University. Presented SDPD, demonstrating data visualisation and geospatial analytics to international academics and disaster management experts.</p>
+    </div>
+    <div class="card">
+      <h3>From Data to Decisions: Harnessing AI for Smarter Solutions</h3>
+      <p>May 2025. Presenter and demo exhibitor at a UUM exhibition run by MindSphere AI and the Human-Centered Computing Lab, showing SDPD’s disaster risk mapping and climate-based forecasting.</p>
+    </div>
+    <div class="card">
+      <h3>NetAcad IT Essentials</h3>
+      <p>Cisco Networking Academy, October 2024. Basic networking.</p>
+    </div>
+    <div class="card">
+      <h3>Tips and Tricks: Microsoft Excel (Intermediate)</h3>
+      <p>July 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Universiti Utara Malaysia</h3>
+      <p>BSc (Hons) Information Technology, Applied Data Science<br>Sintok, Kedah · October 2022 – April 2026 (graduating November 2026)</p>
+      <div class="big">CGPA 3.17</div>
+    </div>
+    <div class="card">
+      <h3>Malacca Matriculation College</h3>
+      <p>Module 2: Physical Science<br>August 2020 – April 2022 · MUET Band 3.5</p>
+      <div class="big">CGPA 3.67</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let’s work together</h2>
+  <p>I’m looking for roles in data analytics, software development and related IT work. Send me a message or connect on LinkedIn.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:aremirulanwar@gmail.com">Email me</a>
+    <a class="btn s" href="https://www.linkedin.com/in/amirul-anwar-392a06366" target="_blank" rel="noopener">Open LinkedIn</a>
+  </div>
+</section>
+<footer>© 2026 Amirul Anwar bin Ahmad Izamudin. Based in Selangor, Malaysia.</footer>
+</main>
+</div>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('nav a'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var l=map[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'-30% 0px -60% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+})();
+</script>
+</body>
+</html>
