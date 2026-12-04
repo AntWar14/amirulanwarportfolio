@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amirul Anwar – Data & Software Portfolio</title>
+<title>Amirul Anwar bin Ahmad Izamudin – Data & Software Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,8 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:56px}
 aside{position:sticky;top:0;align-self:start;padding:48px 0;height:100vh;display:flex;flex-direction:column;gap:28px}
-.avatar{width:84px;height:84px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font:600 28px Fraunces,Georgia,serif;border:3px solid var(--accent)}
+.avatar{width:84px;height:84px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);background:var(--surface)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 aside .name{font:600 20px/1.25 Fraunces,Georgia,serif}
 aside .role{color:var(--muted);font-size:14px;margin-top:4px}
 nav{display:flex;flex-direction:column;gap:2px}
@@ -31,8 +32,12 @@ main{padding:48px 0 96px}
 section{padding:40px 0;border-top:1px solid var(--line)}
 section:first-child{border-top:0;padding-top:0}
 h2{font-size:28px;margin-bottom:24px}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:38px}
+.hero-copy{min-width:0}
 .hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.01em;max-width:18ch}
 .hero p{font-size:18px;color:var(--muted);max-width:60ch;margin:22px 0 0}
+.hero-photo{width:220px;height:220px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 18px 45px rgba(18,38,58,.10)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--navy)}
 .btn.p{background:var(--navy);color:var(--on-navy)}
@@ -72,6 +77,9 @@ ul.pts li{margin:6px 0;max-width:68ch}
 .contact{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:36px;border-top:0}
 .contact h2{margin-bottom:12px}
 .contact p{margin:0 0 20px;max-width:52ch;opacity:.9}
+.contact-details{display:flex;flex-wrap:wrap;gap:10px 24px;margin:-4px 0 22px}
+.contact-details a{color:var(--on-navy);text-decoration:none;font-weight:600}
+.contact-details a:hover{text-decoration:underline}
 .contact .btn{border-color:var(--on-navy);color:var(--on-navy)}
 .contact .btn.p{background:var(--on-navy);color:var(--navy)}
 footer{font-size:13px;color:var(--muted);margin-top:28px}
@@ -83,9 +91,18 @@ nav{flex-direction:row;flex-wrap:wrap;gap:6px 16px;width:100%}
 nav a{border-left:0;border-bottom:2px solid var(--line);padding:4px 0}
 .side-foot{display:none}
 main{padding-top:24px}
+.hero-layout{grid-template-columns:1fr 128px;gap:20px}
+.hero-photo{width:128px;height:128px;border-radius:18px}
+.hero h1{font-size:clamp(30px,8vw,42px)}
 .facts div{border-left:0;border-top:1px solid var(--line)}
 .facts div:first-child{border-top:0}
 .contact{padding:24px}
+}
+@media (max-width:600px){
+.hero-layout{grid-template-columns:1fr;gap:24px}
+.hero-photo{width:180px;height:180px;grid-row:1}
+.hero-copy{grid-row:2}
+.hero h1{font-size:38px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -93,7 +110,7 @@ main{padding-top:24px}
 <body>
 <div class="wrap">
 <aside>
-  <div class="avatar" aria-hidden="true">AA</div>
+  <div class="avatar"><img src="amirul-anwar.png" alt="Amirul Anwar"></div>
   <div>
     <div class="name">Amirul Anwar</div>
     <div class="role">IT graduate, Applied Data Science</div>
@@ -115,11 +132,16 @@ main{padding-top:24px}
 
 <main>
 <section id="home" class="hero">
-  <h1>I turn complex data into decisions people can act on.</h1>
-  <p>I’m Amirul Anwar, an Information Technology graduate majoring in Applied Data Science. I build dashboards, analyse data and develop software, and I currently support digital innovation programs at the Selangor State Secretariat Office.</p>
-  <div class="btns">
-    <a class="btn p" href="#projects">View my projects</a>
-    <a class="btn s" href="#contact">Get in touch</a>
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <h1>I turn complex data into decisions people can act on.</h1>
+      <p>I’m Amirul Anwar, an Information Technology graduate majoring in Applied Data Science. I build dashboards, analyse data and develop software, and I currently support digital innovation programs at the Selangor State Secretariat Office.</p>
+      <div class="btns">
+        <a class="btn p" href="#projects">View my projects</a>
+        <a class="btn s" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="amirul-anwar.png" alt="Portrait of Amirul Anwar"></div>
   </div>
   <div class="facts">
     <div><b>Nov 2026</b><span>Graduating from UUM</span></div>
@@ -235,8 +257,11 @@ main{padding-top:24px}
 <section id="contact" class="contact">
   <h2>Let’s work together</h2>
   <p>I’m looking for roles in data analytics, software development and related IT work. Send me a message or connect on LinkedIn.</p>
+  <div class="contact-details">
+    <a href="tel:+60126901205" aria-label="Call Amirul at 0126901205">Phone: 0126901205</a>
+    <a href="mailto:aremirulanwar@gmail.com">Email: aremirulanwar@gmail.com</a>
+  </div>
   <div class="btns">
-    <a class="btn p" href="mailto:aremirulanwar@gmail.com">Email me</a>
     <a class="btn s" href="https://www.linkedin.com/in/amirul-anwar-392a06366" target="_blank" rel="noopener">Open LinkedIn</a>
   </div>
 </section>
